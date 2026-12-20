@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você, Bel ♡</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: Georgia, "Times New Roman", serif;
+            color: white;
+            background: #050f1e;
+        }
+
+        /* FUNDO COM A IMAGEM FLORESTA.PNG */
+        .scene {
+            position: relative;
+            width: 100%;
+            min-height: 100dvh;
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(4, 12, 26, 0.35) 0%,
+                    rgba(4, 12, 26, 0.12) 45%,
+                    rgba(4, 12, 26, 0.25) 100%
+                ),
+                url("./floresta.png");
+            background-size: cover;
+            /* Enquadra a clareira central e mantém o céu livre no topo para o texto */
+            background-position: 50% 58%;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* CONTEÚDO */
+        .content {
+            position: relative;
+            z-index: 2;
+            width: min(90%, 700px);
+            text-align: center;
+            margin-top: 10vh;
+            padding: 24px 20px;
+            text-shadow:
+                0 2px 14px rgba(2, 8, 20, 0.92),
+                0 0 28px rgba(2, 8, 20, 0.75);
+            animation: aparecer 1.5s ease forwards;
+        }
+
+        /* SAPINHO */
+        .frog {
+            font-size: 32px;
+            margin-bottom: 16px;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        /* TÍTULO */
+        h1 {
+            font-size: clamp(40px, 8vw, 68px);
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            color: #fffdf7;
+        }
+
+        /* CORAÇÃO */
+        .heart {
+            display: inline-block;
+            margin-left: 6px;
+            animation: coracao 2.5s ease-in-out infinite;
+        }
+
+        /* LINK DE SETA (SEM SUBLINHADO) */
+        .arrow-button {
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 20px;
+            padding: 8px 18px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 42px;
+            font-family: Georgia, "Times New Roman", serif;
+            cursor: pointer;
+            opacity: 0;
+            animation: aparecerBotao 1s ease 0.8s forwards;
+            transition: transform 0.3s ease, color 0.3s ease;
+            text-shadow: 0 2px 14px rgba(2, 8, 20, 0.95);
+        }
+
+        .arrow-button:hover,
+        .arrow-button:focus-visible {
+            background: transparent;
+            color: #ffe082;
+            transform: translateX(8px);
+            outline: none;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes aparecerBotao {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flutuar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes coracao {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* AJUSTES PARA CELULAR (TELA VERTICAL) */
+        @media (max-width: 600px) {
+            .scene {
+                /* Centraliza a raposa e o sapinho na tela estreita do celular */
+                background-position: 52% 62%;
+            }
+
+            .content {
+                margin-top: 8vh;
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: clamp(36px, 11vw, 50px);
+            }
+
+            .frog {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .arrow-button {
+                margin-top: 14px;
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="scene">
+        <section class="content">
+            <div id="inicio">
+                <div class="frog" aria-hidden="true">🐸</div>
+
+                <h1>
+                    Oi, linda! <span class="heart" aria-hidden="true">♡</span>
+                </h1>
+
+                <a href="sapos.html" class="arrow-button" aria-label="Continuar para os sapinhos">
+                    →
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
